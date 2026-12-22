@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLUEPAY</title>
+<style>
+/* BLUEPAY shared styles */
+:root{
+  --blue:#1456F0; --blue-700:#0F43C4; --blue-100:#E8EFFE; --blue-50:#F3F7FF;
+  --navy:#0B1B3F; --text:#14213D; --muted:#5B6B8C; --border:#E3EAF6; --bg:#F5F8FF; --white:#fff;
+  --green:#12875B; --green-bg:#E5F6EE; --red:#C73A3A; --red-bg:#FDECEC; --amber:#9A6200; --amber-bg:#FFF4DC;
+  --radius:16px; --radius-sm:10px; --shadow:0 1px 2px rgba(11,27,63,.05),0 8px 24px rgba(11,27,63,.06);
+  --shadow-lg:0 12px 40px rgba(11,27,63,.14);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+.ic{flex:none}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--navy)}
+.logo b{color:var(--blue)}
+.logo svg{width:34px;height:34px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:650;font-size:.95rem;transition:.18s;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-700);transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,86,240,.3)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--border)}
+.btn-ghost:hover{background:var(--blue-50);border-color:var(--blue)}
+.btn-light{background:#fff;color:var(--blue)}
+.btn-light:hover{background:var(--blue-100)}
+.btn-danger{background:var(--red-bg);color:var(--red)}
+.btn-danger:hover{background:#f9d6d6}
+.btn-sm{padding:8px 14px;font-size:.85rem;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Top nav (landing) */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);font-weight:550;font-size:.95rem}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-toggle{display:none;background:none;border:0;color:var(--navy);padding:6px}
+@media(max-width:820px){
+  .nav-toggle{display:block}
+  .nav-links,.nav-cta{display:none}
+  .nav.open .nav-links,.nav.open .nav-cta{display:flex}
+  .nav.open .nav-inner{flex-wrap:wrap;height:auto;padding:12px 0}
+  .nav.open .nav-links{flex-direction:column;width:100%;gap:0;order:3;padding-top:8px}
+  .nav.open .nav-links a{padding:12px 0;border-top:1px solid var(--border)}
+  .nav.open .nav-cta{width:100%;order:4;padding:8px 0}
+  .nav.open .nav-cta .btn{flex:1}
+}
+
+/* Hero */
+.hero{padding:72px 0 56px;background:radial-gradient(900px 400px at 85% 0,var(--blue-100),transparent 70%),#fff}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-100);color:var(--blue-700);padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+.hero h1 span{color:var(--blue)}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.fineprint{font-size:.8rem;color:var(--muted)}
+.hero-stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.3rem;color:var(--navy)}
+.hero-stats div span{font-size:.82rem;color:var(--muted)}
+.phone{width:min(330px,100%);margin-inline:auto;background:var(--navy);border-radius:36px;padding:14px;box-shadow:var(--shadow-lg)}
+.phone-screen{background:#fff;border-radius:26px;padding:20px;min-height:430px}
+.phone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.85rem;color:var(--muted)}
+.mini-card{background:var(--blue);color:#fff;border-radius:18px;padding:20px;margin-bottom:18px}
+.mini-card small{opacity:.85}
+.mini-card strong{display:block;font-size:1.7rem;margin:4px 0 12px;letter-spacing:-.02em}
+.chip{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:.7rem;font-weight:700}
+.mini-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.mini-row:last-child{border:0}
+.mini-ico{width:36px;height:36px;border-radius:10px;background:var(--blue-100);color:var(--blue);display:grid;place-items:center}
+.mini-row .amt{margin-left:auto;font-weight:700}
+.pos{color:var(--green)}.neg{color:var(--text)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:44px}}
+
+/* Sections */
+section.block{padding:84px 0}
+section.alt{background:var(--bg)}
+.section-head{text-align:center;max-width:640px;margin:0 auto 48px}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:12px}
+.section-head p{color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.2s}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.feature .ico{width:46px;height:46px;border-radius:12px;background:var(--blue-100);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+.feature h3{font-size:1.05rem;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:.93rem}
+.security{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.security ul{list-style:none;display:grid;gap:14px;margin-top:20px}
+.security li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.security li .ic{color:var(--green);margin-top:3px}
+.security li strong{color:var(--navy);display:block}
+.shield-card{background:var(--navy);color:#fff;border-radius:24px;padding:36px;text-align:center}
+.shield-card .ic{margin:0 auto 14px;color:#8DB1FF}
+.shield-card h3{color:#fff;margin-bottom:8px}
+.shield-card p{opacity:.8;font-size:.92rem}
+@media(max-width:820px){.security{grid-template-columns:1fr}}
+.promo{background:var(--blue);color:#fff;border-radius:24px;padding:48px;display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.promo h2{color:#fff;margin-bottom:8px;font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.promo p{opacity:.9;max-width:560px}
+.promo .fineprint{color:rgba(255,255,255,.78);margin-top:10px}
+.footer{background:var(--navy);color:#B9C6E4;padding:56px 0 28px}
+.footer .logo{color:#fff}.footer .logo b{color:#8DB1FF}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+.footer h4{color:#fff;margin-bottom:12px;font-size:.95rem}
+.footer a{display:block;color:#B9C6E4;font-size:.9rem;padding:4px 0}.footer a:hover{color:#fff}
+.footer p{font-size:.88rem;margin-top:12px;max-width:320px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.8rem}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* Forms */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.85rem;font-weight:650;margin-bottom:6px;color:var(--navy)}
+.input,select.input,textarea.input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;background:#fff;color:var(--text);transition:.15s}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,86,240,.12)}
+.input.invalid{border-color:var(--red)}
+.field-error{color:var(--red);font-size:.8rem;margin-top:5px;min-height:0}
+.field-hint{color:var(--muted);font-size:.78rem;margin-top:5px}
+.pw{position:relative}
+.pw .input{padding-right:46px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);padding:8px;border-radius:8px}
+.pw-toggle:hover{color:var(--blue)}
+.strength{height:5px;border-radius:9px;background:var(--border);margin-top:8px;overflow:hidden}
+.strength i{display:block;height:100%;width:0;background:var(--red);transition:.25s}
+.check-row{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.check-row input{margin-top:3px;accent-color:var(--blue)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row-2{grid-template-columns:1fr}}
+.alert{padding:12px 14px;border-radius:12px;font-size:.88rem;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.alert-info{background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100)}
+.alert-warn{background:var(--amber-bg);color:var(--amber)}
+.alert-error{background:var(--red-bg);color:var(--red)}
+.alert-ok{background:var(--green-bg);color:var(--green)}
+
+/* Auth pages */
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth-side{background:var(--navy);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-side .logo{color:#fff}.auth-side .logo b{color:#8DB1FF}
+.auth-side h2{color:#fff;font-size:2rem;margin-bottom:12px}
+.auth-side p{opacity:.8;max-width:420px}
+.auth-side ul{list-style:none;margin-top:22px;display:grid;gap:10px;font-size:.92rem}
+.auth-side li{display:flex;gap:10px;align-items:center}.auth-side li .ic{color:#8DB1FF}
+.auth-main{display:grid;place-items:center;padding:32px 20px}
+.auth-box{width:min(440px,100%)}
+.auth-box h1{font-size:1.8rem;margin-bottom:6px}
+.auth-box .sub{color:var(--muted);margin-bottom:24px}
+.auth-alt{text-align:center;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;margin:18px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth-side{display:none}}
+.demo-note{margin-top:20px;padding:12px 14px;background:var(--blue-50);border:1px dashed #B7CBFA;border-radius:12px;font-size:.82rem;color:var(--muted)}
+.demo-note code{background:#fff;padding:1px 6px;border-radius:6px;border:1px solid var(--border);color:var(--navy)}
+
+/* App shell */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh;background:var(--bg)}
+.sidebar{background:#fff;border-right:1px solid var(--border);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sidebar .logo{padding:0 8px 18px}
+.side-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--muted);font-weight:600;font-size:.93rem;border:0;background:none;text-align:left;width:100%;transition:.15s}
+.side-link:hover{background:var(--blue-50);color:var(--blue)}
+.side-link.active{background:var(--blue-100);color:var(--blue)}
+.side-spacer{flex:1}
+.topbar{display:none;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;justify-content:space-between}
+.topbar button{background:none;border:0;color:var(--navy)}
+.main{padding:28px;min-width:0}
+.main-inner{max-width:980px;margin-inline:auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.page-head h1{font-size:1.6rem}
+.page-head p{color:var(--muted);font-size:.93rem}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.7rem;font-weight:800;letter-spacing:.04em}
+.badge-ok{background:var(--green-bg);color:var(--green)}
+.badge-bad{background:var(--red-bg);color:var(--red)}
+.badge-pend{background:var(--blue-100);color:var(--blue-700)}
+.badge-mute{background:#EEF1F7;color:var(--muted)}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .topbar{display:flex}
+  .sidebar{position:fixed;inset:0 auto 0 0;width:270px;z-index:60;transform:translateX(-102%);transition:.25s;box-shadow:var(--shadow-lg)}
+  .app.menu-open .sidebar{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(11,27,63,.45);z-index:55}
+  .app.menu-open .scrim{display:block}
+  .main{padding:18px 16px 40px}
+}
+
+/* Balance card */
+.balance{background:linear-gradient(160deg,var(--blue),var(--blue-700));color:#fff;border-radius:22px;padding:28px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.balance::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.balance small{opacity:.85;display:flex;gap:8px;align-items:center}
+.balance .amount{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin:6px 0 18px}
+.balance .eye{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:4px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+.quick button{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:650;font-size:.85rem;color:var(--navy);transition:.18s}
+.quick button:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.quick .ico{width:42px;height:42px;border-radius:12px;background:var(--blue-100);color:var(--blue);display:grid;place-items:center}
+@media(max-width:520px){.quick{grid-template-columns:repeat(2,1fr)}}
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel h2{font-size:1.1rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tx{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}
+.tx:last-child{border:0}
+.tx .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tx .ico.in{background:var(--green-bg);color:var(--green)}
+.tx .ico.out{background:var(--blue-100);color:var(--blue)}
+.tx .meta{min-width:0;flex:1}
+.tx .meta strong{display:block;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .meta span{font-size:.78rem;color:var(--muted)}
+.tx .amt{font-weight:750;text-align:right;white-space:nowrap}
+.tx .amt small{display:block;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:.92rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip-btn{border:1.5px solid var(--border);background:#fff;border-radius:99px;padding:6px 14px;font-size:.82rem;font-weight:650;color:var(--muted)}
+.chip-btn.active,.chip-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-50)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:.92rem}
+.kv dt{color:var(--muted)}.kv dd{font-weight:650;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:520px){.kv{grid-template-columns:1fr}.kv dt{margin-top:8px}}
+.steps{list-style:none;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:.92rem}
+.steps li .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EEF1F7;color:var(--muted);flex:none}
+.steps li.done .dot{background:var(--green-bg);color:var(--green)}
+.steps li .btn{margin-left:auto}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border:0}
+.toggle-row span{font-size:.8rem;color:var(--muted);display:block}
+.switch{position:relative;width:44px;height:25px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#CBD5E8;border-radius:99px;transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+i{background:var(--blue)}
+.switch input:checked+i::after{transform:translateX(19px)}
+.samples{display:grid;gap:8px;margin-top:10px}
+.sample{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blue-50);border:1px dashed #B7CBFA;border-radius:10px;padding:9px 12px;font-size:.85rem}
+.sample code{font-weight:800;color:var(--navy)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:800}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:0 -6px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th{text-align:left;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:1px solid var(--border)}
+td{padding:12px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border:0}
+td .actions{display:flex;gap:6px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.stat strong{display:block;font-size:1.5rem;color:var(--navy);margin-top:4px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding-bottom:4px}
+.tab{border:0;background:#fff;border:1px solid var(--border);padding:9px 16px;border-radius:99px;font-weight:650;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Toast + modal */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:grid;gap:8px;width:min(420px,calc(100% - 28px))}
+.toast{background:var(--navy);color:#fff;padding:13px 16px;border-radius:12px;font-size:.9rem;box-shadow:var(--shadow-lg);animation:pop .25s ease;display:flex;gap:10px;align-items:center}
+.toast.ok{background:var(--green)}.toast.err{background:var(--red)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-back{position:fixed;inset:0;background:rgba(11,27,63,.5);z-index:150;display:grid;place-items:center;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:20px;padding:26px;width:min(440px,100%);box-shadow:var(--shadow-lg);animation:pop .25s ease}
+.modal h3{margin-bottom:10px;font-size:1.2rem}
+.modal .body{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.modal .body dl{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:10px;color:var(--text)}
+.modal .body dt{color:var(--muted)}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end}
+.fade-in{animation:pop .3s ease}
+.hidden{display:none!important}
+
+#root{min-height:100vh}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl-home"><header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#/" data-logo aria-label="BLUEPAY home"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#/" data-scroll="features">Features</a>
+      <a href="#/" data-scroll="security">Security</a>
+      <a href="#/" data-scroll="reward">Welcome reward</a>
+      <a href="#/" data-scroll="faq">About BLUEPAY</a>
+    </nav>
+    <div class="nav-cta" id="navCta">
+      <a class="btn btn-ghost btn-sm" href="#/login">Login</a>
+      <a class="btn btn-primary btn-sm" href="#/register">Sign Up</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" data-icon="menu" data-size="26"></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-icon="shield" data-size="16">&nbsp;BLUEPAY Wallet</span>
+      <h1>Send, save and spend in <span>naira</span> — beautifully simple.</h1>
+      <p class="lead">A simple digital wallet experience for managing your naira balance, BLUEPAY transfers and account activity.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/register">Create free account</a>
+        <a class="btn btn-ghost" href="#/login">Login</a>
+      </div>
+      <p class="fineprint">BPC withdrawal access is subject to code validation and account eligibility.</p>
+      <div class="hero-stats">
+        <div><strong>₦ NGN</strong><span>Naira-first wallet</span></div>
+        <div><strong>24/7</strong><span>Wallet access</span></div>
+        <div><strong>NGN</strong><span>Naira wallet</span></div>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-top"><span>Good evening 👋</span></div>
+          <div class="mini-card"><small>Available balance</small><strong>₦248,500.00</strong><span class="chip">BLUEPAY Wallet</span></div>
+          <div class="mini-row"><span class="mini-ico" data-icon="arrowDown" data-size="18"></span><div>Wallet top-up<br><small class="fineprint">Today</small></div><span class="amt pos">+₦50,000</span></div>
+          <div class="mini-row"><span class="mini-ico" data-icon="send" data-size="18"></span><div>To Amaka Obi<br><small class="fineprint">Yesterday</small></div><span class="amt neg">−₦12,000</span></div>
+          <div class="mini-row"><span class="mini-ico" data-icon="gift" data-size="18"></span><div>Welcome reward<br><small class="fineprint">Pending review</small></div><span class="amt pos">+₦5,000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="features">
+  <div class="container">
+    <div class="section-head"><h2>Everything you expect from a modern wallet</h2><p>A focused set of features, designed to feel clear, fast and trustworthy.</p></div>
+    <div class="grid-3">
+      <div class="card feature"><div class="ico" data-icon="wallet"></div><h3>Naira wallet</h3><p>Hold a balance in ₦ with clear NGN formatting everywhere you look.</p></div>
+      
+      <div class="card feature"><div class="ico" data-icon="send"></div><h3>Instant transfers</h3><p>Send to another BLUEPAY account with a confirm step.</p></div>
+      <div class="card feature"><div class="ico" data-icon="list"></div><h3>Clear history</h3><p>Search and filter every transaction, with status and date at a glance.</p></div>
+      <div class="card feature"><div class="ico" data-icon="gift"></div><h3>Welcome rewards</h3><p>Redeem a BPC promo code and follow your eligibility and claim status.</p></div>
+      <div class="card feature"><div class="ico" data-icon="phone"></div><h3>Works on any screen</h3><p>Fully responsive across phones, tablets and desktops.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="security">
+  <div class="container security">
+    <div>
+      <div class="eyebrow" data-icon="lock" data-size="16">&nbsp;Security by design</div>
+      <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Built with trust in mind</h2>
+      <p style="color:var(--muted);margin-top:10px">Account security and reliable payment processing are essential to BLUEPAY.</p>
+      <ul>
+        <li><span data-icon="check"></span><div><strong>Server-side balances</strong>Wallet changes will run inside database transactions on the backend — never in the browser.</div></li>
+        <li><span data-icon="check"></span><div><strong>Verified rewards</strong>BPC codes carry an expiry date and a redemption limit, checked on the server.</div></li>
+        <li><span data-icon="check"></span><div><strong>No shared secrets</strong>No secret keys live in frontend code. Sign-in with Google would use official OAuth only.</div></li>
+        <li><span data-icon="check"></span><div><strong>Row-level access</strong>Each user can only read their own records; admin actions are role-restricted.</div></li>
+      </ul>
+    </div>
+    <div class="shield-card"><span data-icon="shield" data-size="56"></span><h3>Secure wallet experience</h3><p>Bank connectivity and payment processing must be activated through approved financial service providers.</p></div>
+  </div>
+</section>
+
+<section class="block alt" id="reward">
+  <div class="container">
+    <div class="promo">
+      <div>
+        <h2>Welcome reward: up to ₦200,000</h2>
+        <p>Create an account and enter a valid BPC code to access the withdrawal process. Eligibility and verification apply.</p>
+        <p class="fineprint">BPC access is subject to eligibility and verification.</p>
+      </div>
+      <a class="btn btn-light" href="#/register">Continue</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="container">
+    <div class="section-head"><h2>About BLUEPAY</h2><p>Your wallet and account experience.</p></div>
+    <div class="grid-2">
+      <div class="card"><h3 style="margin-bottom:8px">Wallet features</h3><p style="color:var(--muted);font-size:.93rem">Account access, wallet overview, transfers, withdrawal access, transaction history and profile settings.</p></div>
+      <div class="card"><h3 style="margin-bottom:8px">Payment services</h3><p style="color:var(--muted);font-size:.93rem">Bank transfers, cash withdrawals and identity verification require approved payment partners and secure server integration.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a data-logo href="#/"></a><p>A digital wallet experience for Nigeria.</p></div>
+      <div><h4>Product</h4><a href="#/" data-scroll="features">Features</a><a href="#/" data-scroll="security">Security</a><a href="#/" data-scroll="reward">Welcome reward</a></div>
+      <div><h4>Account</h4><a href="#/register">Sign Up</a><a href="#/login">Login</a></div>
+      <div><h4>Project</h4><a href="#/" data-scroll="faq">About BLUEPAY</a><a href="#/login">Admin login</a></div>
+    </div>
+    <div class="footer-bottom">© <span id="yr"></span> BLUEPAY. Preview environment — balances and transactions are not real funds.</div>
+  </div>
+</footer></template>
+<template id="tpl-login"><div class="auth">
+  <aside class="auth-side">
+    <a data-logo href="#/"></a>
+    <div>
+      <h2>Welcome back to BLUEPAY</h2>
+      <p>Pick up where you left off — check your balance, send money and track your welcome reward.</p>
+      <ul>
+        <li><span data-icon="shield"></span>Preview environment</li>
+        <li><span data-icon="lock"></span>Data stays in your browser</li>
+        <li><span data-icon="bolt"></span>Instant transfers</li>
+      </ul>
+    </div>
+    <small style="opacity:.6">© BLUEPAY</small>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-box">
+      <a data-logo href="#/" style="margin-bottom:24px"></a>
+      <h1>Login</h1>
+      <p class="sub">Enter your email and password to continue.</p>
+      <div id="formAlert" class="alert alert-error hidden" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="email">Email address</label>
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <div class="field-error" data-for="email"></div></div>
+        <div class="field"><label for="password">Password</label>
+          <div class="pw"><input class="input" id="password" type="password" autocomplete="current-password" placeholder="Your password">
+            <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password"></button></div>
+          <div class="field-error" data-for="password"></div></div>
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost btn-block" id="googleBtn" type="button">Continue with Google</button>
+      <p class="auth-alt">New to BLUEPAY? <a href="#/register"><strong>Create an account</strong></a></p>
+    </div>
+  </main>
+</div></template>
+<template id="tpl-register"><div class="auth">
+  <aside class="auth-side">
+    <a data-logo href="#/"></a>
+    <div>
+      <h2>Create your wallet</h2>
+      <p>Create your BLUEPAY account to access your wallet and account features.</p>
+      <ul>
+        <li><span data-icon="gift"></span>Welcome reward up to ₦200,000*</li>
+        <li><span data-icon="wallet"></span>₦200,000 starting wallet credit</li>
+        <li><span data-icon="send"></span>Send to other BLUEPAY accounts</li>
+      </ul>
+    </div>
+    <small style="opacity:.7">*Subject to eligibility and verification.</small>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-box">
+      <a data-logo href="#/" style="margin-bottom:24px"></a>
+      <h1>Create account</h1>
+      <p class="sub">Enter your account details to continue. Account services are currently in preview mode.</p>
+      <div id="formAlert" class="alert alert-error hidden" role="alert"></div>
+      <form id="registerForm" novalidate>
+        <div class="field"><label for="fullName">Full name</label>
+          <input class="input" id="fullName" autocomplete="name" placeholder="e.g. Chinedu Okafor">
+          <div class="field-error" data-for="fullName"></div></div>
+        <div class="field"><label for="email">Email address</label>
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <div class="field-error" data-for="email"></div></div>
+        <div class="field"><label for="phone">Phone number</label>
+          <input class="input" id="phone" type="tel" autocomplete="tel" placeholder="08012345678 or +2348012345678">
+          <div class="field-error" data-for="phone"></div></div>
+        <div class="field"><label for="password">Password</label>
+          <div class="pw"><input class="input" id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+            <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password"></button></div>
+          <div class="strength"><i id="strengthBar"></i></div>
+          <div class="field-hint" id="strengthText">Use 8+ characters with upper & lower case, a number and a symbol.</div>
+          <div class="field-error" data-for="password"></div></div>
+        <div class="field"><label for="confirm">Confirm password</label>
+          <div class="pw"><input class="input" id="confirm" type="password" autocomplete="new-password" placeholder="Repeat password">
+            <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password"></button></div>
+          <div class="field-error" data-for="confirm"></div></div>
+        <label class="check-row"><input type="checkbox" id="terms"><span>I understand this preview wallet does not hold or transfer real funds.</span></label>
+        <div class="field-error" data-for="terms" style="margin-top:-10px;margin-bottom:12px"></div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost btn-block" id="googleBtn" type="button">Sign up with Google</button>
+      <p class="auth-alt">Already have an account? <a href="#/login"><strong>Login</strong></a></p>
+    </div>
+  </main>
+</div></template>
+<template id="tpl-dashboard"><div class="app" id="app">
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <a data-logo href="#/"></a>
+    <button class="side-link" data-view="overview" data-icon="home">Overview</button>
+    <button class="side-link" data-view="transfer" data-icon="send">Transfer</button>
+    
+    <button class="side-link" data-view="history" data-icon="list">History</button>
+    <button class="side-link" data-view="account" data-icon="bank">Account Details</button>
+    <button class="side-link" data-view="rewards" data-icon="gift">Welcome Reward</button>
+    <button class="side-link" data-view="profile" data-icon="settings">Profile & Settings</button>
+    <a class="side-link hidden" id="adminLink" href="#/admin" data-icon="shield">Admin</a>
+    <div class="side-spacer"></div>
+    <button class="side-link" id="logoutBtn" data-icon="logout">Logout</button>
+  </aside>
+  <div>
+    <div class="topbar">
+      <button id="menuBtn" aria-label="Open menu" data-icon="menu" data-size="26"></button>
+      <a data-logo href="#/"></a>
+      
+    </div>
+    <main class="main"><div class="main-inner" id="view"></div></main>
+  </div>
+</div></template>
+<template id="tpl-admin"><div style="background:var(--bg);min-height:100vh"><div class="container" style="padding:20px 0 60px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <a data-logo href="#/"></a>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-ghost btn-sm" href="#/dashboard">My wallet</a>
+      <button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+  <div class="alert alert-warn" role="note">
+    <span data-icon="alert" data-size="20"></span>
+    <div><strong>ADMIN SECURITY NOTICE.</strong> This page checks the admin role in the browser, which anyone can bypass with DevTools. A production admin must use server-side authentication, role checks (an <code>admin_users</code> table with Row Level Security), audit logs and multi-factor authentication.</div>
+  </div>
+  <div class="page-head"><div><h1>Admin dashboard</h1><p>Manage users, promo codes, reward claims and transactions.</p></div>
+    <button class="btn btn-ghost btn-sm" id="resetBtn">Reset all data</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="users">Users</button>
+    <button class="tab" data-tab="codes">Promo codes</button>
+    <button class="tab" data-tab="claims">Reward claims</button>
+    <button class="tab" data-tab="tx">Transactions</button>
+  </div>
+  <div id="panel"></div>
+</div></div></template>
+<script>
+/* BLUEPAY shared UI helpers (icons, toast, modal, formatting) */
+(function (w) {
+  const ICONS = {
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    gift: '<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8S10 3 7.5 4.5 8 8 12 8zm0 0s2-5 4.5-3.5S16 8 12 8z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7c1.6 0 3-.4 4.3-1"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    bank: '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.6 4 2.3 4 5"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+    arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    arrowDown: '<path d="M12 5v14M5 12l7 7 7-7"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    wallet: '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>'
+  };
+
+  function icon(name, size) {
+    size = size || 20;
+    return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+
+  function logo() {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1456F0"/>' +
+      '<path fill="#fff" fill-rule="evenodd" d="M10 8h7.5a4.5 4.5 0 0 1 2.4 8.3A4.8 4.8 0 0 1 18 25h-8zM14 12v3.2h3a1.6 1.6 0 0 0 0-3.2zm0 7v3.4h3.4a1.7 1.7 0 0 0 0-3.4z"/>' +
+      '<circle cx="24.5" cy="8" r="2.4" fill="#8DB1FF"/></svg>' +
+      '<span>BLUE<b>PAY</b></span>';
+  }
+
+  const nf = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' });
+  const fmt = (kobo) => nf.format((kobo || 0) / 100);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dateFmt = (iso) => new Date(iso).toLocaleString('en-NG', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const dayFmt = (iso) => new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  function toast(msg, type) {
+    let box = document.querySelector('.toasts');
+    if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
+    const t = document.createElement('div');
+    t.className = 'toast ' + (type || '');
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = '.3s'; setTimeout(() => t.remove(), 300); }, 3200);
+  }
+
+  // Promise-based confirm modal. bodyHtml must already be escaped by the caller.
+  function confirmModal(title, bodyHtml, okLabel, danger) {
+    return new Promise((resolve) => {
+      const back = document.createElement('div');
+      back.className = 'modal-back';
+      back.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><h3>' + esc(title) + '</h3><div class="body">' + bodyHtml +
+        '</div><div class="btns"><button class="btn btn-ghost" data-r="0">Cancel</button><button class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" data-r="1">' + esc(okLabel || 'Confirm') + '</button></div></div>';
+      const done = (v) => { back.remove(); resolve(v); };
+      back.addEventListener('click', (e) => {
+        if (e.target === back) return done(false);
+        const b = e.target.closest('[data-r]');
+        if (b) done(b.dataset.r === '1');
+      });
+      document.body.appendChild(back);
+      const first = back.querySelector('[data-r="1"]'); if (first) first.focus();
+    });
+  }
+
+  function hydrate(root) {
+    root = root || document;
+    root.querySelectorAll('[data-icon]').forEach((el) => {
+      if (el.dataset.done) return;
+      el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, +el.dataset.size || 20));
+      el.dataset.done = '1';
+    });
+    root.querySelectorAll('[data-logo]').forEach((el) => { if (!el.dataset.done) { el.classList.add('logo'); el.innerHTML = logo(); el.dataset.done = '1'; } });
+    root.querySelectorAll('[data-pw-toggle]').forEach((btn) => {
+      if (btn.dataset.done) return;
+      btn.dataset.done = '1';
+      btn.innerHTML = icon('eye', 20);
+      btn.addEventListener('click', () => {
+        const input = btn.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.innerHTML = icon(show ? 'eyeOff' : 'eye', 20);
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+    });
+  }
+
+  function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+  function validPhone(p) { return /^(\+234|0)[789][01]\d{8}$/.test(String(p).replace(/\s+/g, '')); }
+  function passwordScore(p) {
+    let s = 0;
+    if (p.length >= 8) s++;
+    if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+    if (/\d/.test(p)) s++;
+    if (/[^A-Za-z0-9]/.test(p)) s++;
+    return s;
+  }
+
+  w.Common = { icon, logo, fmt, esc, dateFmt, dayFmt, toast, confirmModal, hydrate, validEmail, validPhone, passwordScore };
+  document.addEventListener('DOMContentLoaded', () => hydrate());
+})(window);
+
+/* BLUEPAY local data layer
+ *
+ * IMPORTANT: this file simulates a backend using the browser's localStorage so the
+ * prototype works offline. It is NOT secure: anyone can open DevTools and edit it.
+ * Every function below is shaped like an API call so it can be replaced by Supabase:
+ *   - Auth.*      -> supabase.auth.signUp / signInWithPassword / signOut / updateUser
+ *   - Wallet.*    -> read: select from wallets/transactions (RLS).
+ *                    write: call Postgres RPC functions (see supabase/schema.sql) —
+ *                    the browser must NEVER update a balance directly.
+ *   - Rewards.*   -> RPC redeem_bpc_code(code) — checks expiry, redemption limit, eligibility.
+ *   - Admin.*     -> admin-only RPCs / RLS policies keyed on the admin_users table.
+ * Amounts are stored as integer kobo (₦1 = 100 kobo) to avoid floating-point errors.
+ */
+(function (w) {
+  // Some browsers (private mode, in-app previews) block storage. Fall back to memory so sign-up still works.
+  const memory = {};
+  const storage = (function () {
+    try { const k = '__bp_test'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; }
+    catch (e) {
+      return { getItem: (k) => (k in memory ? memory[k] : null), setItem: (k, v) => { memory[k] = String(v); }, removeItem: (k) => { delete memory[k]; } };
+    }
+  })();
+  const DB_KEY = 'bluepay_demo_db_v1';
+  const SESSION_KEY = 'bluepay_demo_session_v1';
+  const DAY = 86400000;
+  const SIGNUP_CREDIT = 20000000; // ₦200,000 in kobo, DEMO credit
+
+  const uid = () => 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  // Demo-only hash. A real backend (Supabase Auth) hashes passwords server-side with bcrypt.
+  const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'demo$' + (h >>> 0).toString(16); };
+  const iso = (ms) => new Date(ms).toISOString();
+  const nairaToKobo = (n) => Math.round(Number(n) * 100);
+
+  function accountNumber(id, users) {
+    let n = 0;
+    for (let i = 0; i < id.length; i++) n = (n * 31 + id.charCodeAt(i)) % 100000000;
+    let candidate = '30' + String(n).padStart(8, '0');
+    const used = new Set((users || []).map((u) => u.accountNumber));
+    while (used.has(candidate)) { n = (n + 1) % 100000000; candidate = '30' + String(n).padStart(8, '0'); }
+    return candidate;
+  }
+
+  function seed() {
+    const now = Date.now();
+    const mk = (fullName, email, phone, pw, role, verified, daysAgo) => {
+      const id = uid();
+      return { id, fullName, email, phone, passwordHash: hash(pw), role, verified, status: 'active', createdAt: iso(now - daysAgo * DAY), accountNumber: accountNumber(id), prefs: { notifications: true, hideBalance: false } };
+    };
+    const admin = mk('BLUEPAY Admin', 'admin@bluepay.demo', '08000000000', 'Admin@1234', 'admin', true, 60);
+    const d = { users: [admin], wallets: {}, transactions: [], codes: [], claims: [] };
+    d.wallets[admin.id] = 0;
+    d.codes = [
+      'BPC-482731', 'BPC-906154', 'BPC-317805',
+      'BPC-654290', 'BPC-128467', 'BPC-793612'
+    ].map((code, i) => ({ code, label: 'BLUEPAY ₦200,000 withdrawal access ' + (i + 1), amount: 20000000, expiresAt: iso(now + 90 * DAY), maxRedemptions: 100, redeemed: 0, active: true }));
+    d.bpcWithdrawalSet = true;
+    return d;
+  }
+
+  function load() {
+    let d = null;
+    try { d = JSON.parse(storage.getItem(DB_KEY)); } catch (e) { d = null; }
+    if (!d || !Array.isArray(d.users)) { d = seed(); save(d); }
+    else if (!d.bpcWithdrawalSet) {
+      const now = Date.now();
+      d.codes = ['BPC-482731','BPC-906154','BPC-317805','BPC-654290','BPC-128467','BPC-793612'].map((code, i) => ({ code, label: 'BLUEPAY ₦200,000 withdrawal access ' + (i + 1), amount: 20000000, expiresAt: iso(now + 90 * DAY), maxRedemptions: 100, redeemed: 0, active: true }));
+      d.bpcWithdrawalSet = true; save(d);
+    }
+    return d;
+  }
+  function save(d) { storage.setItem(DB_KEY, JSON.stringify(d)); }
+  const ok = (extra) => Object.assign({ ok: true }, extra || {});
+  const fail = (error) => ({ ok: false, error });
+  const publicUser = (u) => u && ({ id: u.id, fullName: u.fullName, email: u.email, phone: u.phone, role: u.role, verified: u.verified, status: u.status, createdAt: u.createdAt, accountNumber: u.accountNumber, prefs: u.prefs });
+
+  function pushTx(d, userId, type, amount, counterparty, note) {
+    const credit = type === 'deposit' || type === 'transfer_in' || type === 'reward';
+    d.wallets[userId] = (d.wallets[userId] || 0) + (credit ? amount : -amount);
+    const t = { id: uid(), userId, type, amount, counterparty, note: note || '', status: 'PREVIEW', createdAt: iso(Date.now()) };
+    d.transactions.push(t);
+    return t;
+  }
+
+  /* ---------------- Auth ---------------- */
+  const Auth = {
+    signUp({ fullName, email, phone, password }) {
+      const d = load();
+      email = String(email).trim().toLowerCase();
+      if (d.users.some((u) => u.email === email)) return fail('An account with this email already exists.');
+      const id = uid();
+      const user = { id, fullName: fullName.trim(), email, phone: phone.replace(/\s+/g, ''), passwordHash: hash(password), role: 'user', verified: false, status: 'active', createdAt: iso(Date.now()), accountNumber: accountNumber(id, d.users), prefs: { notifications: true, hideBalance: false } };
+      d.users.push(user); d.wallets[id] = 0;
+      pushTx(d, id, 'reward', SIGNUP_CREDIT, 'BLUEPAY Welcome Credit', 'Starting wallet credit');
+      save(d);
+      storage.setItem(SESSION_KEY, id);
+      return ok({ user: publicUser(user) });
+    },
+    signIn(email, password) {
+      const d = load();
+      const u = d.users.find((x) => x.email === String(email).trim().toLowerCase());
+      if (!u || u.passwordHash !== hash(password)) return fail('Incorrect email or password.');
+      if (u.status !== 'active') return fail('This account has been suspended.');
+      storage.setItem(SESSION_KEY, u.id);
+      return ok({ user: publicUser(u) });
+    },
+    signOut() { storage.removeItem(SESSION_KEY); },
+    currentUser() {
+      const id = storage.getItem(SESSION_KEY);
+      if (!id) return null;
+      const u = load().users.find((x) => x.id === id);
+      return u && u.status === 'active' ? publicUser(u) : null;
+    },
+    changePassword(current, next) {
+      const d = load(); const u = d.users.find((x) => x.id === storage.getItem(SESSION_KEY));
+      if (!u) return fail('Not signed in.');
+      if (u.passwordHash !== hash(current)) return fail('Current password is incorrect.');
+      u.passwordHash = hash(next); save(d); return ok();
+    },
+    updateProfile({ fullName, phone }) {
+      const d = load(); const u = d.users.find((x) => x.id === storage.getItem(SESSION_KEY));
+      if (!u) return fail('Not signed in.');
+      u.fullName = fullName.trim(); u.phone = phone.replace(/\s+/g, ''); save(d); return ok({ user: publicUser(u) });
+    },
+    updatePrefs(prefs) {
+      const d = load(); const u = d.users.find((x) => x.id === storage.getItem(SESSION_KEY));
+      if (!u) return fail('Not signed in.');
+      u.prefs = Object.assign({}, u.prefs, prefs); save(d); return ok({ user: publicUser(u) });
+    },
+    // Simulated KYC. Real verification (BVN/NIN, ID check) must be done by a licensed provider on a backend.
+    completeDemoVerification() {
+      const d = load(); const u = d.users.find((x) => x.id === storage.getItem(SESSION_KEY));
+      if (!u) return fail('Not signed in.');
+      u.verified = true; save(d); return ok({ user: publicUser(u) });
+    }
+  };
+
+  /* ---------------- Wallet ---------------- */
+  const Wallet = {
+    balance(userId) { return load().wallets[userId] || 0; },
+    transactions(userId) { return load().transactions.filter((t) => t.userId === userId).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); },
+    // SUPABASE: replace with supabase.rpc('demo_add_money', {...}) — never update balances from the browser.
+    addMoney(userId, naira, method) {
+      const amount = nairaToKobo(naira);
+      if (!(amount >= 10000)) return fail('Minimum top-up is ₦100.');
+      if (amount > 100000000) return fail('Maximum top-up is ₦1,000,000.');
+      const d = load(); const t = pushTx(d, userId, 'deposit', amount, method, 'Added to wallet'); save(d);
+      return ok({ tx: t, balance: d.wallets[userId] });
+    },
+    // Prototype convenience only: lists other accounts so testers can try transfers.
+    demoRecipients(userId) {
+      return load().users.filter((u) => u.id !== userId && u.role !== 'admin' && u.status === 'active').map((u) => ({ name: u.fullName, accountNumber: u.accountNumber }));
+    },
+    lookupAccount(accountNo) {
+      const u = load().users.find((x) => x.accountNumber === String(accountNo).trim() && x.role !== 'admin' && x.status === 'active');
+      return u ? ok({ name: u.fullName }) : fail('No BLUEPAY account found with that number.');
+    },
+    withdrawalUnlocked(userId) { const d = load(); return !!(d.unlocks && d.unlocks[userId]); },
+    // One-time unlock: a valid BPC code is required before any withdrawal. SUPABASE: do this in an RPC.
+    unlockWithdrawals(userId, raw) {
+      const code = Rewards.normalise(raw);
+      if (!/^BPC-[A-Z0-9-]{2,24}$/.test(code)) return fail('Codes look like BPC-XXXX. Check the format and try again.');
+      const d = load(); d.unlocks = d.unlocks || {};
+      if (d.unlocks[userId]) return fail('Withdrawals are already unlocked on this account.');
+      const c = d.codes.find((x) => x.code === code);
+      if (!c) return fail('This code was not found.');
+      if (!c.active) return fail('This code has been deactivated.');
+      if (new Date(c.expiresAt).getTime() < Date.now()) return fail('This code has expired.');
+      if (c.redeemed >= c.maxRedemptions) return fail('This code has reached its redemption limit.');
+      c.redeemed += 1; d.unlocks[userId] = code; save(d);
+      return ok();
+    },
+    withdraw(userId, { bank, accountNo, name, naira }) {
+      const amount = nairaToKobo(naira);
+      if (!(amount >= 10000)) return fail('Minimum withdrawal is ₦100.');
+      if (amount > 20000000) return fail('A BPC code allows a maximum withdrawal of ₦200,000.');
+      const d = load();
+      if (!(d.unlocks && d.unlocks[userId])) return fail('Enter a BPC code to unlock withdrawals first.');
+      if ((d.wallets[userId] || 0) < amount) return fail('Insufficient balance.');
+      pushTx(d, userId, 'withdrawal', amount, (bank || 'Bank') + ' — ' + accountNo + (name ? ' (' + name + ')' : ''), 'Bank withdrawal');
+      save(d); return ok({ balance: d.wallets[userId] });
+    },
+    // SUPABASE: replace with supabase.rpc('demo_transfer', {...}) which runs atomically in one DB transaction.
+    transfer(userId, { mode, accountNo, bank, name, naira, note }) {
+      const amount = nairaToKobo(naira);
+      if (!(amount >= 10000)) return fail('Minimum transfer is ₦100.');
+      const d = load();
+      if ((d.wallets[userId] || 0) < amount) return fail('Insufficient balance.');
+      const me = d.users.find((u) => u.id === userId);
+      if (mode === 'bluepay') {
+        const to = d.users.find((u) => u.accountNumber === accountNo && u.role !== 'admin' && u.status === 'active');
+        if (!to) return fail('No BLUEPAY account found with that number.');
+        if (to.id === userId) return fail('You cannot transfer to yourself.');
+        pushTx(d, userId, 'transfer_out', amount, to.fullName, note);
+        pushTx(d, to.id, 'transfer_in', amount, me.fullName, note);
+      } else {
+        pushTx(d, userId, 'transfer_out', amount, (bank || 'Bank') + ' — ' + accountNo + (name ? ' (' + name + ')' : ''), note);
+      }
+      save(d); return ok({ balance: d.wallets[userId] });
+    }
+  };
+
+  /* ---------------- Rewards ---------------- */
+  const Rewards = {
+    normalise(raw) { return String(raw || '').trim().toUpperCase(); },
+    eligibility(userId) {
+      const d = load(); const u = d.users.find((x) => x.id === userId);
+      const prior = d.claims.find((c) => c.userId === userId && c.status !== 'rejected');
+      return {
+        accountCreated: true,
+        verified: !!(u && u.verified),
+        noPriorClaim: !prior,
+        eligible: !!(u && u.verified) && !prior
+      };
+    },
+    validate(userId, raw) {
+      return fail('BPC codes are for withdrawal access only. Open the Withdraw page to use your code.');
+      const code = Rewards.normalise(raw);
+      if (!/^BPC-[A-Z0-9-]{2,24}$/.test(code)) return fail('Codes look like BPC-XXXX. Check the format and try again.');
+      const d = load(); const c = d.codes.find((x) => x.code === code);
+      if (!c) return fail('This code was not found.');
+      if (!c.active) return fail('This code has been deactivated.');
+      if (new Date(c.expiresAt).getTime() < Date.now()) return fail('This code has expired.');
+      if (c.redeemed >= c.maxRedemptions) return fail('This code has reached its redemption limit.');
+      if (d.claims.some((x) => x.userId === userId && x.status !== 'rejected')) return fail('You already have a reward claim on this account.');
+      return ok({ code: Object.assign({}, c) });
+    },
+    // SUPABASE: replace with supabase.rpc('redeem_bpc_code', { p_code }) — all checks run server-side.
+    submitClaim(userId, raw) {
+      const v = Rewards.validate(userId, raw); if (!v.ok) return v;
+      const el = Rewards.eligibility(userId);
+      if (!el.verified) return fail('Complete identity verification first to claim a reward.');
+      const d = load(); const c = d.codes.find((x) => x.code === v.code.code);
+      c.redeemed += 1;
+      const claim = { id: uid(), userId, code: c.code, amount: c.amount, status: 'pending', createdAt: iso(Date.now()), reviewedAt: null };
+      d.claims.push(claim); save(d); return ok({ claim });
+    },
+    myClaims(userId) { return load().claims.filter((c) => c.userId === userId).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); },
+    publicCodes() { return load().codes.map((c) => Object.assign({}, c)); }
+  };
+
+  /* ---------------- Admin (prototype only) ---------------- */
+  function requireAdmin() {
+    const u = Auth.currentUser();
+    return u && u.role === 'admin';
+  }
+  const Admin = {
+    isAdmin: requireAdmin,
+    stats() {
+      const d = load(); const users = d.users.filter((u) => u.role !== 'admin');
+      return {
+        users: users.length,
+        transactions: d.transactions.length,
+        volume: d.transactions.filter((t) => t.type === 'deposit' || t.type === 'transfer_out' || t.type === 'withdrawal').reduce((s, t) => s + t.amount, 0),
+        pendingClaims: d.claims.filter((c) => c.status === 'pending').length,
+        activeCodes: d.codes.filter((c) => c.active && new Date(c.expiresAt) > new Date() && c.redeemed < c.maxRedemptions).length
+      };
+    },
+    users() { const d = load(); return d.users.map((u) => Object.assign(publicUser(u), { balance: d.wallets[u.id] || 0 })); },
+    setUserStatus(id, status) {
+      if (!requireAdmin()) return fail('Admin only.');
+      const d = load(); const u = d.users.find((x) => x.id === id);
+      if (!u || u.role === 'admin') return fail('Cannot change this user.');
+      u.status = status; save(d); return ok();
+    },
+    transactions() { const d = load(); return d.transactions.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((t) => Object.assign({}, t, { userName: (d.users.find((u) => u.id === t.userId) || {}).fullName || 'Unknown' })); },
+    codes() { return load().codes.map((c) => Object.assign({}, c)); },
+    createCode({ code, label, naira, days, max }) {
+      if (!requireAdmin()) return fail('Admin only.');
+      code = Rewards.normalise(code);
+      if (!/^BPC-[A-Z0-9-]{2,24}$/.test(code)) return fail('Code must look like BPC-XXXX (letters, numbers, dashes).');
+      const amount = nairaToKobo(naira);
+      if (!(amount > 0) || amount > 20000000) return fail('Reward amount must be between ₦1 and ₦200,000.');
+      if (!(days >= 1) || !(max >= 1)) return fail('Expiry days and redemption limit must be at least 1.');
+      const d = load(); if (d.codes.some((c) => c.code === code)) return fail('That code already exists.');
+      d.codes.push({ code, label: (label || 'Admin-created code').trim(), amount, expiresAt: iso(Date.now() + days * DAY), maxRedemptions: Math.floor(max), redeemed: 0, active: true });
+      save(d); return ok();
+    },
+    toggleCode(code) { if (!requireAdmin()) return fail('Admin only.'); const d = load(); const c = d.codes.find((x) => x.code === code); if (!c) return fail('Not found.'); c.active = !c.active; save(d); return ok(); },
+    deleteCode(code) { if (!requireAdmin()) return fail('Admin only.'); const d = load(); d.codes = d.codes.filter((x) => x.code !== code); save(d); return ok(); },
+    claims() { const d = load(); return d.claims.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((c) => Object.assign({}, c, { userName: (d.users.find((u) => u.id === c.userId) || {}).fullName || 'Unknown' })); },
+    // SUPABASE: replace with an admin-only RPC that credits the wallet inside a database transaction.
+    reviewClaim(id, decision) {
+      if (!requireAdmin()) return fail('Admin only.');
+      const d = load(); const c = d.claims.find((x) => x.id === id);
+      if (!c || c.status !== 'pending') return fail('Claim is not pending.');
+      if (decision === 'approve') {
+        c.status = 'approved';
+        pushTx(d, c.userId, 'reward', c.amount, 'BLUEPAY Welcome Reward', 'Code ' + c.code);
+      } else {
+        c.status = 'rejected';
+        const code = d.codes.find((x) => x.code === c.code); if (code && code.redeemed > 0) code.redeemed -= 1;
+      }
+      c.reviewedAt = iso(Date.now()); save(d); return ok();
+    },
+    resetDemoData() { storage.removeItem(DB_KEY); storage.removeItem(SESSION_KEY); }
+  };
+
+  w.BluePay = { Auth, Wallet, Rewards, Admin, _hash: hash };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* BLUEPAY login & registration page logic */
+function mount_auth() {
+  const { Auth } = BluePay;
+  const $ = (id) => document.getElementById(id);
+
+  // Already signed in? Skip the form.
+  const existing = Auth.currentUser();
+  if (existing) { Router.go(existing.role === 'admin' ? 'admin' : 'dashboard'); return; }
+
+  function setError(field, msg) {
+    const el = document.querySelector('.field-error[data-for="' + field + '"]');
+    if (el) el.textContent = msg || '';
+    const input = $(field);
+    if (input && input.classList) input.classList.toggle('invalid', !!msg);
+  }
+  function showAlert(msg) { const a = $('formAlert'); a.textContent = msg; a.classList.toggle('hidden', !msg); }
+  function go(user) { Router.go(user.role === 'admin' ? 'admin' : 'dashboard'); }
+
+  // Google sign-in is intentionally not faked: it needs official OAuth through Supabase/Google.
+  const g = $('googleBtn');
+  if (g) g.addEventListener('click', () => {
+    Common.confirmModal('Google sign-in is not enabled yet',
+      'Google sign-in must use official Google OAuth, configured through a backend such as Supabase. This prototype never collects Google passwords, so please use email and password for now.',
+      'Got it');
+  });
+
+  const login = $('loginForm');
+  if (login) {
+    login.addEventListener('submit', (e) => {
+      e.preventDefault(); showAlert('');
+      const email = $('email').value.trim(), pw = $('password').value;
+      let bad = false;
+      setError('email', ''); setError('password', '');
+      if (!Common.validEmail(email)) { setError('email', 'Enter a valid email address.'); bad = true; }
+      if (!pw) { setError('password', 'Enter your password.'); bad = true; }
+      if (bad) return;
+      const r = Auth.signIn(email, pw);
+      if (!r.ok) return showAlert(r.error);
+      go(r.user);
+    });
+  }
+
+  const reg = $('registerForm');
+  if (reg) {
+    const labels = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'];
+    const colors = ['#C73A3A', '#C73A3A', '#D98B00', '#2E9E6B', '#12875B'];
+    $('password').addEventListener('input', (e) => {
+      const s = e.target.value ? Common.passwordScore(e.target.value) : 0;
+      $('strengthBar').style.width = (s / 4 * 100) + '%';
+      $('strengthBar').style.background = colors[s];
+      $('strengthText').textContent = e.target.value ? 'Password strength: ' + labels[s] : 'Use 8+ characters with upper & lower case, a number and a symbol.';
+    });
+    reg.addEventListener('submit', (e) => {
+      e.preventDefault(); showAlert('');
+      const v = { fullName: $('fullName').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(), password: $('password').value, confirm: $('confirm').value };
+      ['fullName', 'email', 'phone', 'password', 'confirm', 'terms'].forEach((f) => setError(f, ''));
+      let bad = false;
+      const err = (f, m) => { setError(f, m); bad = true; };
+      if (v.fullName.length < 3 || !/\s/.test(v.fullName)) err('fullName', 'Enter your first and last name.');
+      if (!Common.validEmail(v.email)) err('email', 'Enter a valid email address.');
+      if (!Common.validPhone(v.phone)) err('phone', 'Enter a valid Nigerian number, e.g. 08012345678.');
+      if (v.password.length < 8 || !/[A-Za-z]/.test(v.password) || !/\d/.test(v.password)) err('password', 'Use at least 8 characters, including a letter and a number.');
+      if (v.confirm !== v.password) err('confirm', 'Passwords do not match.');
+      if (!$('terms').checked) err('terms', 'Please tick the box to continue.');
+      if (bad) return;
+      const r = Auth.signUp(v);
+      if (!r.ok) return showAlert(r.error);
+      go(r.user);
+    });
+  }
+}
+
+/* BLUEPAY wallet dashboard (single page, hash-routed views) */
+function mount_dash() {
+  const { Auth, Wallet, Rewards } = BluePay;
+  const { fmt, esc, dateFmt, dayFmt, toast, confirmModal, icon } = Common;
+
+  let user = Auth.currentUser();
+  if (!user) { Router.go('login'); return; }
+  if (user.role === 'admin') document.getElementById('adminLink').classList.remove('hidden');
+
+  const view = document.getElementById('view');
+  const appEl = document.getElementById('app');
+  const VIEWS = ['overview', 'transfer', 'withdraw', 'history', 'account', 'rewards', 'profile'];
+  let historyFilter = 'all', historySearch = '';
+
+  const refresh = () => { user = Auth.currentUser(); if (!user) Router.go('login'); };
+  const demoBanner = '';
+
+  function txRow(t) {
+    const credit = t.type === 'deposit' || t.type === 'transfer_in' || t.type === 'reward';
+    const title = { deposit: 'Wallet top-up', transfer_in: 'Received from ' + t.counterparty, transfer_out: 'Sent to ' + t.counterparty, withdrawal: 'Withdrawal to ' + t.counterparty, reward: 'Welcome reward' }[t.type];
+    return '<div class="tx"><div class="ico ' + (credit ? 'in' : 'out') + '">' + icon(credit ? 'arrowDown' : 'arrowUp', 18) + '</div>' +
+      '<div class="meta"><strong>' + esc(title) + '</strong><span>' + esc(dateFmt(t.createdAt)) + (t.note ? ' · ' + esc(t.note) : '') + '</span></div>' +
+      '<div class="amt ' + (credit ? 'pos' : '') + '">' + (credit ? '+' : '−') + fmt(t.amount) + '<small></small></div></div>';
+  }
+  const statusBadge = (s) => ({ pending: '<span class="badge badge-pend">PENDING REVIEW</span>', approved: '<span class="badge badge-ok">APPROVED</span>', rejected: '<span class="badge badge-bad">REJECTED</span>' }[s] || '');
+
+  /* ---------- Views ---------- */
+  function overview() {
+    const bal = Wallet.balance(user.id), txs = Wallet.transactions(user.id);
+    const hide = user.prefs && user.prefs.hideBalance;
+    const claims = Rewards.myClaims(user.id);
+    const first = user.fullName.split(' ')[0];
+    return demoBanner +
+      '<div class="page-head"><div><h1>Hello, ' + esc(first) + '</h1><p>Here is your wallet at a glance.</p></div></div>' +
+      '<div class="balance"><small>Available balance <button class="eye" id="eyeBtn" aria-label="Toggle balance visibility">' + icon(hide ? 'eyeOff' : 'eye', 16) + '</button></small>' +
+      '<div class="amount" id="balAmt">' + (hide ? '₦ ••••••' : fmt(bal)) + '</div><span class="chip">AVAILABLE BALANCE</span></div>' +
+      '<div class="panel account-number-card"><div><span class="fineprint">YOUR BLUEPAY ACCOUNT NUMBER</span><h2 id="overviewAccNo">' + esc(user.accountNumber) + '</h2><span class="fineprint">Account name: ' + esc(user.fullName) + '</span></div><button class="btn btn-ghost btn-sm" id="copyOverviewAcc">' + icon('copy', 14) + 'Copy</button></div>' +
+      '<div class="quick">' +
+      qa('transfer', 'send', 'Transfer') + qa('withdraw', 'arrowUp', 'Withdraw') + qa('history', 'list', 'History') + qa('rewards', 'gift', 'Reward') + '</div>' +
+      (claims.length ? '' : '<div class="alert alert-info">' + icon('gift', 20) + '<div><strong>Welcome reward available.</strong> Redeem a BPC code to start your claim (up to ₦200,000, subject to eligibility and verification). <a href="#/dashboard/rewards">Open rewards</a></div></div>') +
+      '<div class="panel"><h2>Recent transactions <button class="btn btn-ghost btn-sm" data-go="history">View all</button></h2>' +
+      (txs.length ? txs.slice(0, 5).map(txRow).join('') : '<div class="empty">No transactions yet.</div>') + '</div>';
+  }
+  const qa = (v, ic, label) => '<button data-go="' + v + '"><span class="ico">' + icon(ic, 20) + '</span>' + label + '</button>';
+
+  function transfer() {
+    return demoBanner + '<div class="page-head"><div><h1>Transfer Money</h1><p>Send funds to another BLUEPAY account.</p></div></div>' +
+      '<div class="panel"><form id="trForm" novalidate>' +
+      '<div class="field"><label for="acc">BLUEPAY account number</label><input class="input" id="acc" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit account number"><div class="field-hint" id="accHint">Enter a BLUEPAY account number to see the account name.</div><div class="field-error" id="accErr"></div></div>' +
+      '<div class="field"><label for="tamt">Amount (₦)</label><input class="input" id="tamt" inputmode="decimal" placeholder="e.g. 2500"><div class="field-error" id="tamtErr"></div></div>' +
+      '<div class="field"><label for="note">Narration (optional)</label><input class="input" id="note" maxlength="60" placeholder="What is this for?"></div>' +
+      '<div class="alert alert-info">' + icon('wallet', 18) + '<span>Available: <strong>' + fmt(Wallet.balance(user.id)) + '</strong></span></div>' +
+      '<button class="btn btn-primary" type="submit">Review transfer</button></form></div>' +
+      (Wallet.demoRecipients(user.id).length ? '<div class="panel"><h2>Other BLUEPAY accounts</h2><p class="fineprint">Tap to fill in the account number.</p><div class="samples">' +
+      Wallet.demoRecipients(user.id).map((r) => '<div class="sample"><span><strong>' + esc(r.name) + '</strong> · <code>' + esc(r.accountNumber) + '</code></span><button type="button" class="btn btn-ghost btn-sm" data-fill="' + esc(r.accountNumber) + '">Use</button></div>').join('') + '</div></div>' : '');
+  }
+
+  function withdraw() {
+    const unlocked = Wallet.withdrawalUnlocked(user.id);
+    const banks = ['Access Bank', 'Citibank Nigeria', 'Ecobank Nigeria', 'Fidelity Bank', 'First Bank of Nigeria', 'FCMB', 'Globus Bank', 'GTBank', 'Jaiz Bank', 'Keystone Bank', 'Kuda', 'Moniepoint MFB', 'OPay', 'Paga', 'PalmPay', 'Polaris Bank', 'Providus Bank', 'Stanbic IBTC', 'Standard Chartered Nigeria', 'Sterling Bank', 'SunTrust Bank', 'Titan Trust Bank', 'Union Bank', 'United Bank for Africa (UBA)', 'Unity Bank', 'Wema Bank', 'Zenith Bank'];
+    return demoBanner + '<div class="page-head"><div><h1>Withdraw ₦200,000</h1><p>Enter a valid BPC code, then provide the receiving bank or wallet details.</p></div></div>' +
+      (!unlocked ? '<div class="panel"><h2>1 · Enter your BPC withdrawal code</h2><p class="fineprint">A valid BPC code unlocks withdrawals up to ₦200,000.</p><form id="unlockForm" novalidate><div class="field"><label for="ucode">BPC code</label><input class="input" id="ucode" placeholder="BPC-123456" autocapitalize="characters" autocomplete="off"><div class="field-error" id="ucodeErr"></div></div><button class="btn btn-primary" type="submit">Verify BPC code</button></form></div>' :
+      '<div class="alert alert-ok">' + icon('check', 18) + '<span>BPC code accepted. Maximum withdrawal: ₦200,000.</span></div>' +
+      '<div class="panel"><h2>2 · Withdrawal details</h2><form id="wForm" novalidate>' +
+      '<div class="field"><label for="wbank">Bank or wallet</label><select class="input" id="wbank">' + banks.map((b) => '<option>' + b + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="wacc">Account number</label><input class="input" id="wacc" inputmode="numeric" maxlength="10" placeholder="10-digit account number"><div class="field-error" id="waccErr"></div></div>' +
+      '<div class="field"><label for="wname">Recipient name</label><input class="input" id="wname" placeholder="Account holder name"></div>' +
+      '<div class="field"><label for="wamt">Amount (₦)</label><input class="input" id="wamt" inputmode="decimal" value="200000"><div class="field-hint">Minimum ₦100 · Maximum ₦200,000</div><div class="field-error" id="wamtErr"></div></div>' +
+      '<div class="alert alert-info">' + icon('wallet', 18) + '<span>Available balance: <strong>' + fmt(Wallet.balance(user.id)) + '</strong></span></div><button class="btn btn-primary" type="submit">Review withdrawal</button></form></div>');
+  }
+
+  function history() {
+    let txs = Wallet.transactions(user.id);
+    const q = historySearch.toLowerCase();
+    if (historyFilter === 'in') txs = txs.filter((t) => t.type === 'deposit' || t.type === 'transfer_in' || t.type === 'reward');
+    if (historyFilter === 'out') txs = txs.filter((t) => t.type === 'transfer_out' || t.type === 'withdrawal');
+    if (q) txs = txs.filter((t) => (t.counterparty + ' ' + t.note + ' ' + t.type).toLowerCase().includes(q));
+    const f = (k, l) => '<button class="chip-btn ' + (historyFilter === k ? 'active' : '') + '" data-filter="' + k + '">' + l + '</button>';
+    return demoBanner + '<div class="page-head"><div><h1>Transaction History</h1><p>' + txs.length + ' transaction' + (txs.length === 1 ? '' : 's') + ' shown.</p></div></div>' +
+      '<div class="panel"><div class="field"><input class="input" id="hSearch" placeholder="Search name, note or type…" value="' + esc(historySearch) + '"></div>' +
+      '<div class="chips">' + f('all', 'All') + f('in', 'Money in') + f('out', 'Money out') + '</div>' +
+      (txs.length ? txs.map(txRow).join('') : '<div class="empty">No transactions match your filter.</div>') + '</div>';
+  }
+
+  function account() {
+    return demoBanner + '<div class="page-head"><div><h1>Account Details</h1><p>Your BLUEPAY account information.</p></div></div>' +
+      '<div class="panel"><dl class="kv">' +
+      '<dt>Account name</dt><dd>' + esc(user.fullName) + '</dd>' +
+      '<dt>Account number</dt><dd><span id="accNo">' + esc(user.accountNumber) + '</span> <button class="btn btn-ghost btn-sm" id="copyAcc">' + icon('copy', 14) + 'Copy</button></dd>' +
+      '<dt>Bank</dt><dd>BLUEPAY </dd>' +
+      '<dt>Currency</dt><dd>Nigerian Naira (₦ NGN)</dd>' +
+      '<dt>Wallet balance</dt><dd>' + fmt(Wallet.balance(user.id)) + ' </dd>' +
+      '<dt>Verification</dt><dd>' + (user.verified ? '<span class="badge badge-ok">VERIFIED</span>' : '<span class="badge badge-mute">NOT VERIFIED</span> <a href="#/dashboard/rewards">Verify</a>') + '</dd>' +
+      '<dt>Member since</dt><dd>' + esc(dayFmt(user.createdAt)) + '</dd></dl></div>' +
+      '<div class="alert alert-warn">' + icon('alert', 18) + '<span>Bank account receiving services are not active for this wallet.</span></div>';
+  }
+
+  function rewards() {
+    return demoBanner + '<div class="page-head"><div><h1>BPC Withdrawal Access</h1><p>BPC codes are now used to unlock withdrawals, not to submit reward claims.</p></div></div>' +
+      '<div class="panel"><h2>Withdraw up to ₦200,000</h2><p>Open the withdrawal page, enter one valid BPC code, then add your Nigerian bank or wallet details. Your wallet must have enough available balance to cover the withdrawal.</p><a class="btn btn-primary" href="#/dashboard/withdraw">Go to Withdraw</a></div>' +
+      '<div class="alert alert-warn">' + icon('alert', 18) + '<span>Preview environment: BPC codes and wallet balances do not represent real funds. Bank payouts are not active.</span></div>';
+  }
+
+  function profile() {
+    const p = user.prefs || {};
+    const initials = user.fullName.split(' ').map((s) => s[0]).slice(0, 2).join('').toUpperCase();
+    const tog = (id, title, sub, on) => '<div class="toggle-row"><div>' + title + '<span>' + sub + '</span></div><label class="switch"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></label></div>';
+    return demoBanner + '<div class="page-head"><div><h1>Profile & Settings</h1><p>Manage your account.</p></div></div>' +
+      '<div class="panel"><div style="display:flex;gap:16px;align-items:center;margin-bottom:18px"><div class="avatar">' + esc(initials) + '</div><div><strong>' + esc(user.fullName) + '</strong><br><span class="fineprint">' + esc(user.email) + '</span></div></div>' +
+      '<form id="profForm" novalidate><div class="row-2"><div class="field"><label for="pName">Full name</label><input class="input" id="pName" value="' + esc(user.fullName) + '"><div class="field-error" id="pNameErr"></div></div>' +
+      '<div class="field"><label for="pPhone">Phone number</label><input class="input" id="pPhone" value="' + esc(user.phone) + '"><div class="field-error" id="pPhoneErr"></div></div></div>' +
+      '<div class="field"><label for="pEmail">Email</label><input class="input" id="pEmail" value="' + esc(user.email) + '" disabled><div class="field-hint">Email changes require additional account verification.</div></div>' +
+      '<button class="btn btn-primary" type="submit">Save profile</button></form></div>' +
+      '<div class="panel"><h2>Account settings</h2>' + tog('prefNotif', 'Notifications', 'Show in-app notices', p.notifications) + tog('prefHide', 'Hide balance by default', 'Mask your balance on the overview', p.hideBalance) + '</div>' +
+      '<div class="panel"><h2>Change password</h2><form id="pwForm" novalidate>' +
+      pwField('curPw', 'Current password', 'current-password') + pwField('newPw', 'New password', 'new-password') + pwField('newPw2', 'Confirm new password', 'new-password') +
+      '<button class="btn btn-primary" type="submit">Update password</button></form></div>' +
+      '<div class="panel"><h2>Session</h2><button class="btn btn-danger" id="logoutBtn2">' + icon('logout', 18) + 'Logout</button></div>';
+  }
+  const pwField = (id, label, ac) => '<div class="field"><label for="' + id + '">' + label + '</label><div class="pw"><input class="input" id="' + id + '" type="password" autocomplete="' + ac + '"><button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password"></button></div><div class="field-error" id="' + id + 'Err"></div></div>';
+
+  /* ---------- Bindings ---------- */
+  const $ = (id) => document.getElementById(id);
+  const err = (id, msg) => { const e = $(id + 'Err'); if (e) e.textContent = msg || ''; const i = $(id); if (i) i.classList.toggle('invalid', !!msg); };
+  const go = (v) => { location.hash = '#/dashboard/' + v; };
+
+  function bind(name) {
+    view.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+    if (name === 'overview') {
+      $('copyOverviewAcc').addEventListener('click', () => {
+        const t = $('overviewAccNo').textContent;
+        (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('BLUEPAY account number copied', 'ok'), () => toast('Copy not available — select the number manually.'));
+      });
+      $('eyeBtn').addEventListener('click', () => {
+        const hidden = !(user.prefs && user.prefs.hideBalance);
+        Auth.updatePrefs({ hideBalance: hidden }); refresh(); render();
+      });
+    }
+    if (name === 'transfer') bindTransfer();
+    if (name === 'withdraw') bindWithdraw();
+    if (name === 'history') {
+      view.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { historyFilter = b.dataset.filter; render(); }));
+      $('hSearch').addEventListener('input', (e) => { historySearch = e.target.value; const pos = e.target.selectionStart; render(); const s = $('hSearch'); s.focus(); s.setSelectionRange(pos, pos); });
+    }
+    if (name === 'account') {
+      $('copyAcc').addEventListener('click', () => {
+        const t = $('accNo').textContent;
+        (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Account number copied', 'ok'), () => toast('Copy not available — select the number manually.'));
+      });
+    }
+    if (name === 'rewards') bindRewards();
+    if (name === 'profile') bindProfile();
+  }
+
+  function bindTransfer() {
+    const onAcc = () => {
+      const el = $('acc'); el.value = el.value.replace(/\D/g, '');
+      if (el.value.length === 10) {
+        const r = Wallet.lookupAccount(el.value);
+        $('accHint').textContent = r.ok ? '✓ ' + r.name : r.error;
+        $('accHint').style.color = r.ok ? 'var(--green)' : 'var(--red)';
+      } else {
+        $('accHint').textContent = 'Enter a BLUEPAY account number to see the account name.';
+        $('accHint').style.color = '';
+      }
+    };
+    $('acc').addEventListener('input', onAcc);
+    view.querySelectorAll('[data-fill]').forEach((b) => b.addEventListener('click', () => {
+      $('acc').value = b.dataset.fill; onAcc(); $('tamt').focus();
+    }));
+    $('trForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); ['acc', 'tamt'].forEach((i) => err(i, ''));
+      const acc = $('acc').value.trim(), n = Number($('tamt').value.replace(/,/g, '')), note = $('note').value.trim();
+      let bad = false;
+      if (!/^\d{10}$/.test(acc)) { err('acc', 'Enter a 10-digit BLUEPAY account number.'); bad = true; }
+      if (!(n >= 100)) { err('tamt', 'Minimum transfer is ₦100.'); bad = true; }
+      else if (n * 100 > Wallet.balance(user.id)) { err('tamt', 'Insufficient balance.'); bad = true; }
+      if (bad) return;
+      const l = Wallet.lookupAccount(acc);
+      if (!l.ok) return err('acc', l.error);
+      if (acc === user.accountNumber) return err('acc', 'You cannot transfer to yourself.');
+      const body = 'Please confirm this transfer.<dl><dt>To</dt><dd>' + esc(l.name) + ' (BLUEPAY)</dd><dt>Amount</dt><dd>' + esc(fmt(n * 100)) + '</dd>' + (note ? '<dt>Narration</dt><dd>' + esc(note) + '</dd>' : '') + '</dl>';
+      if (!(await confirmModal('Confirm transfer', body, 'Send'))) return;
+      const r = Wallet.transfer(user.id, { mode: 'bluepay', accountNo: acc, naira: n, note });
+      if (!r.ok) return err('tamt', r.error);
+      toast('Transfer of ' + fmt(n * 100) + ' sent', 'ok'); go('history');
+    });
+  }
+
+  function bindWithdraw() {
+    const uf = $('unlockForm');
+    if (uf) uf.addEventListener('submit', (e) => {
+      e.preventDefault(); err('ucode', '');
+      const r = Wallet.unlockWithdrawals(user.id, $('ucode').value);
+      if (!r.ok) return err('ucode', r.error);
+      toast('Withdrawal access unlocked', 'ok'); render();
+    });
+    const wf = $('wForm');
+    if (wf) {
+      $('wacc').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
+      wf.addEventListener('submit', async (e) => {
+        e.preventDefault(); err('wacc', ''); err('wamt', '');
+        const acc = $('wacc').value.trim(), n = Number($('wamt').value.replace(/,/g, '')), name = $('wname').value.trim(), bank = $('wbank').value;
+        let bad = false;
+        if (!/^\d{10}$/.test(acc)) { err('wacc', 'Enter a 10-digit account number.'); bad = true; }
+        if (!(n >= 100)) { err('wamt', 'Minimum withdrawal is ₦100.'); bad = true; }
+        else if (n > 200000) { err('wamt', 'Maximum withdrawal is ₦200,000.'); bad = true; }
+        else if (n * 100 > Wallet.balance(user.id)) { err('wamt', 'Insufficient balance.'); bad = true; }
+        if (bad) return;
+        const to = (name || 'Account holder') + ' — ' + bank + ' ' + acc;
+        const body = 'Please confirm this withdrawal.<dl><dt>To</dt><dd>' + esc(to) + '</dd><dt>Amount</dt><dd>' + esc(fmt(n * 100)) + '</dd></dl>';
+        if (!(await confirmModal('Confirm withdrawal', body, 'Withdraw'))) return;
+        const r = Wallet.withdraw(user.id, { bank, accountNo: acc, name, naira: n });
+        if (!r.ok) return err('wamt', r.error);
+        toast('Withdrawal request submitted', 'ok'); go('history');
+      });
+    }
+  }
+
+  function bindRewards() {
+    const result = $('codeResult');
+    const check = () => {
+      err('code', ''); result.innerHTML = '';
+      const v = Rewards.validate(user.id, $('code').value);
+      if (!v.ok) { err('code', v.error); return null; }
+      result.innerHTML = '<div class="alert alert-ok">' + icon('check', 18) + '<span>Code is valid: <strong>' + esc(fmt(v.code.amount)) + '</strong> reward access. Expires ' + esc(dayFmt(v.code.expiresAt)) + ' · ' + (v.code.maxRedemptions - v.code.redeemed) + ' redemption(s) left.</span></div>';
+      return v;
+    };
+    $('checkBtn').addEventListener('click', check);
+    view.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => { $('code').value = b.dataset.use; check(); }));
+    const vb = $('verifyBtn');
+    if (vb) vb.addEventListener('click', async () => {
+      if (!(await confirmModal('Account verification', 'Account verification is not connected yet. A licensed verification provider is required.', 'Verify'))) return;
+      Auth.completeDemoVerification(); refresh(); toast('Verification status updated', 'ok'); render();
+    });
+    $('codeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = check(); if (!v) return;
+      if (!Rewards.eligibility(user.id).verified) return err('code', 'Complete the verification step above first.');
+      if (!(await confirmModal('Submit reward claim', 'Submit code <strong>' + esc(v.code.code) + '</strong> for a ' + esc(fmt(v.code.amount)) + ' reward access request? It will stay <strong>pending</strong> until reviewed.', 'Submit claim'))) return;
+      const r = Rewards.submitClaim(user.id, $('code').value);
+      if (!r.ok) return err('code', r.error);
+      toast('Claim submitted — pending review', 'ok'); render();
+    });
+  }
+
+  function bindProfile() {
+    $('profForm').addEventListener('submit', (e) => {
+      e.preventDefault(); err('pName', ''); err('pPhone', '');
+      const n = $('pName').value.trim(), p = $('pPhone').value.trim(); let bad = false;
+      if (n.length < 3 || !/\s/.test(n)) { err('pName', 'Enter your first and last name.'); bad = true; }
+      if (!Common.validPhone(p)) { err('pPhone', 'Enter a valid Nigerian number.'); bad = true; }
+      if (bad) return;
+      Auth.updateProfile({ fullName: n, phone: p }); refresh(); toast('Profile saved', 'ok'); render();
+    });
+    $('prefNotif').addEventListener('change', (e) => { Auth.updatePrefs({ notifications: e.target.checked }); refresh(); toast('Setting saved'); });
+    $('prefHide').addEventListener('change', (e) => { Auth.updatePrefs({ hideBalance: e.target.checked }); refresh(); toast('Setting saved'); });
+    $('pwForm').addEventListener('submit', (e) => {
+      e.preventDefault(); ['curPw', 'newPw', 'newPw2'].forEach((i) => err(i, ''));
+      const c = $('curPw').value, n = $('newPw').value, n2 = $('newPw2').value; let bad = false;
+      if (!c) { err('curPw', 'Enter your current password.'); bad = true; }
+      if (n.length < 8 || !/[A-Za-z]/.test(n) || !/\d/.test(n)) { err('newPw', 'Use 8+ characters with a letter and a number.'); bad = true; }
+      if (n !== n2) { err('newPw2', 'Passwords do not match.'); bad = true; }
+      if (bad) return;
+      const r = Auth.changePassword(c, n);
+      if (!r.ok) return err('curPw', r.error);
+      toast('Password updated', 'ok'); $('pwForm').reset();
+    });
+    $('logoutBtn2').addEventListener('click', logout);
+  }
+
+  function logout() { Auth.signOut(); Router.go('login'); }
+
+  /* ---------- Router ---------- */
+  const renderers = { overview, transfer, withdraw, history, account, rewards, profile };
+  function currentView() { const m = location.hash.match(/^#\/dashboard\/([a-z]+)/); const h = m ? m[1] : ''; return VIEWS.includes(h) ? h : 'overview'; }
+  function render() {
+    refresh(); if (!user) return;
+    const name = currentView();
+    view.innerHTML = '<div class="fade-in">' + renderers[name]() + '</div>';
+    Common.hydrate(view);
+    document.querySelectorAll('.side-link[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
+    appEl.classList.remove('menu-open');
+    bind(name);
+  }
+
+  document.querySelectorAll('.side-link[data-view]').forEach((b) => b.addEventListener('click', () => { if (currentView() === b.dataset.view) render(); else go(b.dataset.view); }));
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('menuBtn').addEventListener('click', () => appEl.classList.add('menu-open'));
+  document.getElementById('scrim').addEventListener('click', () => appEl.classList.remove('menu-open'));
+  window.__dash = { render: () => { window.scrollTo(0, 0); render(); } };
+  render();
+}
+
+/* BLUEPAY admin panel */
+function mount_admin() {
+  const { Auth, Admin } = BluePay;
+  const { fmt, esc, dateFmt, dayFmt, toast, confirmModal } = Common;
+
+  const me = Auth.currentUser();
+  if (!me) { Router.go('login'); return; }
+  if (me.role !== 'admin') { Router.go('dashboard'); return; }
+
+  let tab = 'users';
+  const panel = document.getElementById('panel');
+  const $ = (id) => document.getElementById(id);
+
+  const typeLabel = { deposit: 'Top-up', transfer_in: 'Transfer in', transfer_out: 'Transfer out', withdrawal: 'Withdrawal', reward: 'Reward' };
+  const claimBadge = (s) => ({ pending: 'badge-pend', approved: 'badge-ok', rejected: 'badge-bad' }[s]);
+
+  function stats() {
+    const s = Admin.stats();
+    $('stats').innerHTML = [
+      ['Registered users', s.users], ['Transactions', s.transactions], ['Pending reward claims', s.pendingClaims], ['Active promo codes', s.activeCodes]
+    ].map((x) => '<div class="stat"><span>' + x[0] + '</span><strong>' + x[1] + '</strong></div>').join('');
+  }
+
+  function usersTab() {
+    const rows = Admin.users().filter((u) => u.role !== 'admin').map((u) =>
+      '<tr><td><strong>' + esc(u.fullName) + '</strong><br><span class="fineprint">' + esc(u.email) + '</span></td><td>' + esc(u.phone) + '</td><td>' + esc(u.accountNumber) + '</td>' +
+      '<td>' + fmt(u.balance) + ' </td><td>' + (u.verified ? '<span class="badge badge-ok">VERIFIED</span>' : '<span class="badge badge-mute">UNVERIFIED</span>') + '</td>' +
+      '<td>' + (u.status === 'active' ? '<span class="badge badge-ok">ACTIVE</span>' : '<span class="badge badge-bad">SUSPENDED</span>') + '</td>' +
+      '<td><div class="actions"><button class="btn btn-ghost btn-sm" data-status="' + esc(u.id) + '" data-to="' + (u.status === 'active' ? 'suspended' : 'active') + '">' + (u.status === 'active' ? 'Suspend' : 'Reactivate') + '</button></div></td></tr>').join('');
+    return '<div class="panel"><h2>User management</h2><div class="table-wrap"><table><thead><tr><th>User</th><th>Phone</th><th>Account no.</th><th>Balance</th><th>KYC</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7" class="empty">No users yet.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function codesTab() {
+    const now = Date.now();
+    const rows = Admin.codes().map((c) => {
+      const expired = new Date(c.expiresAt).getTime() < now, full = c.redeemed >= c.maxRedemptions;
+      const st = !c.active ? '<span class="badge badge-mute">DISABLED</span>' : expired ? '<span class="badge badge-bad">EXPIRED</span>' : full ? '<span class="badge badge-bad">LIMIT REACHED</span>' : '<span class="badge badge-ok">ACTIVE</span>';
+      return '<tr><td><strong>' + esc(c.code) + '</strong><br><span class="fineprint">' + esc(c.label) + '</span></td><td>' + fmt(c.amount) + '</td><td>' + esc(dayFmt(c.expiresAt)) + '</td><td>' + c.redeemed + ' / ' + c.maxRedemptions + '</td><td>' + st + '</td>' +
+        '<td><div class="actions"><button class="btn btn-ghost btn-sm" data-toggle="' + esc(c.code) + '">' + (c.active ? 'Disable' : 'Enable') + '</button><button class="btn btn-danger btn-sm" data-del="' + esc(c.code) + '">Delete</button></div></td></tr>';
+    }).join('');
+    return '<div class="panel"><h2>Create promo code</h2><form id="codeForm" novalidate><div class="row-2">' +
+      '<div class="field"><label for="nCode">Code</label><input class="input" id="nCode" placeholder="BPC-WELCOME10"></div>' +
+      '<div class="field"><label for="nLabel">Label</label><input class="input" id="nLabel" placeholder="Campaign name"></div></div><div class="row-2">' +
+      '<div class="field"><label for="nAmt">Reward amount (₦, max 200,000)</label><input class="input" id="nAmt" inputmode="decimal" placeholder="10000"></div>' +
+      '<div class="field"><label for="nDays">Expires in (days)</label><input class="input" id="nDays" inputmode="numeric" value="30"></div></div>' +
+      '<div class="field"><label for="nMax">Redemption limit</label><input class="input" id="nMax" inputmode="numeric" value="100"></div>' +
+      '<div class="field-error" id="codeErr" style="margin-bottom:10px"></div><button class="btn btn-primary" type="submit">Create code</button></form></div>' +
+      '<div class="panel"><h2>Promo codes</h2><div class="table-wrap"><table><thead><tr><th>Code</th><th>Reward</th><th>Expires</th><th>Redeemed</th><th>Status</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+  }
+
+  function claimsTab() {
+    const rows = Admin.claims().map((c) =>
+      '<tr><td>' + esc(c.userName) + '</td><td><strong>' + esc(c.code) + '</strong></td><td>' + fmt(c.amount) + '</td><td>' + esc(dateFmt(c.createdAt)) + '</td>' +
+      '<td><span class="badge ' + claimBadge(c.status) + '">' + c.status.toUpperCase() + '</span></td><td>' +
+      (c.status === 'pending' ? '<div class="actions"><button class="btn btn-primary btn-sm" data-claim="' + esc(c.id) + '" data-d="approve">Approve</button><button class="btn btn-danger btn-sm" data-claim="' + esc(c.id) + '" data-d="reject">Reject</button></div>' : '<span class="fineprint">' + (c.reviewedAt ? esc(dateFmt(c.reviewedAt)) : '') + '</span>') + '</td></tr>').join('');
+    return '<div class="panel"><h2>Reward claim management</h2><p class="fineprint" style="margin-bottom:10px">Approving updates the wallet ledger. Real payments require a secure server-side transaction and audit log.</p><div class="table-wrap"><table><thead><tr><th>User</th><th>Code</th><th>Amount</th><th>Submitted</th><th>Status</th><th>Review</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6" class="empty">No claims submitted yet.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function txTab() {
+    const rows = Admin.transactions().slice(0, 100).map((t) => {
+      const credit = t.type === 'deposit' || t.type === 'transfer_in' || t.type === 'reward';
+      return '<tr><td>' + esc(dateFmt(t.createdAt)) + '</td><td>' + esc(t.userName) + '</td><td>' + typeLabel[t.type] + '</td><td>' + esc(t.counterparty) + '</td><td class="' + (credit ? 'pos' : '') + '"><strong>' + (credit ? '+' : '−') + fmt(t.amount) + '</strong></td><td></td></tr>';
+    }).join('');
+    return '<div class="panel"><h2>Transactions (latest 100)</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Counterparty</th><th>Amount</th><th>Status</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6" class="empty">No transactions yet.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function render() {
+    stats();
+    panel.innerHTML = '<div class="fade-in">' + ({ users: usersTab, codes: codesTab, claims: claimsTab, tx: txTab }[tab])() + '</div>';
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
+    bind();
+  }
+
+  function done(r, msg) { if (!r.ok) return toast(r.error, 'err'); toast(msg, 'ok'); render(); }
+
+  function bind() {
+    panel.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', async () => {
+      const suspend = b.dataset.to === 'suspended';
+      if (!(await confirmModal(suspend ? 'Suspend user?' : 'Reactivate user?', suspend ? 'The user will be unable to log in.' : 'The user will be able to log in again.', suspend ? 'Suspend' : 'Reactivate', suspend))) return;
+      done(Admin.setUserStatus(b.dataset.status, b.dataset.to), 'User updated');
+    }));
+    panel.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => done(Admin.toggleCode(b.dataset.toggle), 'Code updated')));
+    panel.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', async () => {
+      if (await confirmModal('Delete code?', 'Delete <strong>' + esc(b.dataset.del) + '</strong>? Existing claims are kept.', 'Delete', true)) done(Admin.deleteCode(b.dataset.del), 'Code deleted');
+    }));
+    panel.querySelectorAll('[data-claim]').forEach((b) => b.addEventListener('click', async () => {
+      const approve = b.dataset.d === 'approve';
+      if (!(await confirmModal(approve ? 'Approve claim?' : 'Reject claim?', approve ? 'The wallet ledger will be updated.' : 'The redemption slot on the code will be released.', approve ? 'Approve' : 'Reject', !approve))) return;
+      done(Admin.reviewClaim(b.dataset.claim, b.dataset.d), approve ? 'Claim approved — wallet ledger updated' : 'Claim rejected');
+    }));
+    const cf = $('codeForm');
+    if (cf) cf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const r = Admin.createCode({ code: $('nCode').value, label: $('nLabel').value, naira: $('nAmt').value.replace(/,/g, ''), days: Number($('nDays').value), max: Number($('nMax').value) });
+      if (!r.ok) { $('codeErr').textContent = r.error; return; }
+      toast('Promo code created', 'ok'); render();
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { tab = t.dataset.tab; render(); }));
+  $('logoutBtn').addEventListener('click', () => { Auth.signOut(); Router.go('login'); });
+  $('resetBtn').addEventListener('click', async () => {
+    if (!(await confirmModal('Reset all data?', 'This deletes every user, transaction and claim in this browser and restores the initial data. You will be logged out.', 'Reset', true))) return;
+    Admin.resetDemoData(); Router.go('login');
+  });
+  render();
+}
+
+function mount_home() {
+  const root = document.getElementById('root');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  document.getElementById('navToggle').addEventListener('click', () => nav.classList.toggle('open'));
+  root.querySelectorAll('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); nav.classList.remove('open');
+    const t = document.getElementById(a.dataset.scroll); if (t) t.scrollIntoView({ behavior: 'smooth' });
+  }));
+  const user = BluePay.Auth.currentUser();
+  if (user) {
+    document.getElementById('navCta').innerHTML =
+      '<a class="btn btn-primary btn-sm" href="#/' + (user.role === 'admin' ? 'admin' : 'dashboard') + '">Open ' + (user.role === 'admin' ? 'admin' : 'dashboard') + '</a>' +
+      '<button class="btn btn-ghost btn-sm" id="navLogout">Logout</button>';
+    document.getElementById('navLogout').addEventListener('click', () => { BluePay.Auth.signOut(); Router.render(); });
+  }
+}
+
+/* ---------- Tiny hash router: #/  #/login  #/register  #/dashboard/<view>  #/admin ---------- */
+const Router = {
+  current: null,
+  titles: { home: 'BLUEPAY — Your money, simply blue', login: 'Login — BLUEPAY', register: 'Sign Up — BLUEPAY', dashboard: 'Dashboard — BLUEPAY', admin: 'Admin — BLUEPAY' },
+  parse() { const p = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home'; return ['home', 'login', 'register', 'dashboard', 'admin'].indexOf(p) > -1 ? p : 'home'; },
+  go(p) { const h = '#/' + (p === 'home' ? '' : p); if (location.hash === h) Router.render(); else location.hash = h; },
+  render() {
+    const p = Router.parse();
+    if (p === 'dashboard' && Router.current === 'dashboard' && window.__dash) { window.__dash.render(); return; }
+    Router.current = p; window.__dash = null;
+    const root = document.getElementById('root');
+    root.innerHTML = document.getElementById('tpl-' + p).innerHTML;
+    document.title = Router.titles[p];
+    Common.hydrate(root); window.scrollTo(0, 0);
+    ({ home: mount_home, login: mount_auth, register: mount_auth, dashboard: mount_dash, admin: mount_admin })[p]();
+  }
+};
+window.addEventListener('hashchange', Router.render);
+Router.render();
+
+</script>
+</body>
+</html>
